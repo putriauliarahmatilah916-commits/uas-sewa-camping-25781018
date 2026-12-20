@@ -1,0 +1,8 @@
+﻿CREATE DATABASE IF NOT EXISTS sewa_camping CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE sewa_camping;
+CREATE TABLE IF NOT EXISTS users (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) NOT NULL UNIQUE, nama_lengkap VARCHAR(100) NOT NULL, password_hash VARCHAR(255) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS alat (id INT AUTO_INCREMENT PRIMARY KEY, nama_alat VARCHAR(100) NOT NULL, jenis ENUM('tenda','tas','kompor','perlengkapan','lainnya') NOT NULL, kapasitas VARCHAR(50) NULL, total_stok INT NOT NULL DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS penyewaan (id INT AUTO_INCREMENT PRIMARY KEY, nama_penyewa VARCHAR(100) NOT NULL, no_hp VARCHAR(25) NOT NULL, tanggal_ambil DATE NOT NULL, tanggal_kembali DATE NOT NULL, status ENUM('dipesan','diambil','kembali','batal') NOT NULL DEFAULT 'dipesan', catatan TEXT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX idx_no_hp (no_hp), INDEX idx_status_kembali (status, tanggal_kembali));
+CREATE TABLE IF NOT EXISTS detail_penyewaan (id INT AUTO_INCREMENT PRIMARY KEY, penyewaan_id INT NOT NULL, alat_id INT NOT NULL, jumlah INT NOT NULL, FOREIGN KEY (penyewaan_id) REFERENCES penyewaan(id) ON DELETE CASCADE, FOREIGN KEY (alat_id) REFERENCES alat(id));
+INSERT IGNORE INTO users (username, nama_lengkap, password_hash) VALUES ('admin', 'Putri Aulia Rahmatilah', '.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+INSERT IGNORE INTO alat (nama_alat, jenis, kapasitas, total_stok) VALUES ('Tenda Dome 4P', 'tenda', '4 orang', 5), ('Carrier 60L', 'tas', '60 liter', 6), ('Kompor Portable', 'kompor', NULL, 8), ('Sleeping Bag', 'perlengkapan', NULL, 10);
